@@ -36,7 +36,7 @@ function partition(arr){
 
 function evaluate(arr){
   const parted = partition(arr);
-  console.log('partitioned : ' +parted);
+  // console.log('partitioned : ' +parted);
   let res = 0;
   let opFound = 0;
   for(let i=0;i<parted.length;i++){
@@ -52,16 +52,19 @@ function evaluate(arr){
   display.textContent = res;
   console.log('input after result :' + input)
 }
+//2,+,2,*,3
+
 
 //Handle when button clicked
 function handleNumkey(btn){
   btn.addEventListener('click',()=>{
     let clicked = btn.textContent;
-    if(btn.id==='clearkey'){input = [];input.push(0)}; //Logic clear button
+    if(btn.id==='clearkey'){input = [];}; //Logic clear button
     if(btn.id==='numkey')input.push(btn.textContent); //logic for numebr button
     if(btn.id==='opkey'){
-      //Logic to preven duplicate operator
-      if(operator.includes(input[input.length-1])){
+      if(input.length===0 && !(btn.textContent==='-')){
+        return;
+      }else if(operator.includes(input[input.length-1])){
         input.pop(); //delete last added operator
         input.push(btn.textContent);
       }else{
