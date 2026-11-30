@@ -51,21 +51,31 @@ function evaluate(arr){
   input = [res];
   display.textContent = res;
   console.log('input after result :' + input)
+}
 
+//Handle when button clicked
+function handleNumkey(btn){
+  btn.addEventListener('click',()=>{
+    let clicked = btn.textContent;
+    if(btn.id==='clearkey'){input = [];input.push(0)}; //Logic clear button
+    if(btn.id==='numkey')input.push(btn.textContent); //logic for numebr button
+    if(btn.id==='opkey'){
+      //Logic to preven duplicate operator
+      if(operator.includes(input[input.length-1])){
+        input.pop(); //delete last added operator
+        input.push(btn.textContent);
+      }else{
+        input.push(btn.textContent);
+      } 
+    }
+    handleDisplay(input);
+    // console.log("Pressed "+ btn.textContent)
+  });
 }
 
 function handleSubmit(){
   console.log("Input value : "+ input);
   evaluate(input);
-}
-
-function handleNumkey(btn){
-  btn.addEventListener('click',()=>{
-    if(btn.textContent === 'C')input = []
-    // console.log("Pressed "+ btn.textContent)
-    input.push(btn.textContent==='C'?0:btn.textContent);
-    handleDisplay(input);
-  });
 }
 
 let input = [];
@@ -75,5 +85,4 @@ const submit = document.getElementById('submit');
 const display = document.getElementById('display');
 
 button.forEach(handleNumkey);
-
 submit.addEventListener("click",handleSubmit);
