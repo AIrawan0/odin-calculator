@@ -34,26 +34,53 @@ function partition(arr){
   return partition;
 }
 
+// function evaluate(arr){
+//   const parted = partition(arr);
+//   // console.log('partitioned : ' +parted);
+//   let res = 0;
+//   let opFound = 0;
+//   for(let i=0;i<parted.length;i++){
+//     if(operator.includes(parted[i])){
+//       opFound += 1;
+//       if(res===0)res+=parted[i-1];
+//       res = operate(res,parted[i],parted[i+1]);
+//     }
+//   }
+//   if(opFound<=0)res=parted[0];
+//   console.log(res);
+//   input = [res];
+//   display.textContent = res;
+//   console.log('input after result :' + input)
+// }
+
 function evaluate(arr){
   const parted = partition(arr);
-  // console.log('partitioned : ' +parted);
-  let res = 0;
-  let opFound = 0;
-  for(let i=0;i<parted.length;i++){
-    if(operator.includes(parted[i])){
-      opFound += 1;
-      if(res===0)res+=parted[i-1];
-      res = operate(res,parted[i],parted[i+1]);
+  console.log('partitioned : ' +parted);
+  //checking for high prior operator = 1
+  if(parted.length<=1)return parted;
+  let i=0;
+  while(i<parted.length){
+    if(parted[i]==='*'||parted[i]==='/'){
+      let calculated = operate(parted[i-1],parted[i],parted[i+1])
+      parted.splice(i-1,3,calculated)
+    }else{
+    i++; 
     }
   }
-  if(opFound<=0)res=parted[0];
-  console.log(res);
-  input = [res];
-  display.textContent = res;
-  console.log('input after result :' + input)
+  //for low prior operator
+  i=0;
+  while(i<parted.length){
+    if(parted[i]==='+'||parted[i]==='-'){
+      let calculated = operate(parted[i-1],parted[i],parted[i+1])
+      parted.splice(i-1,3,calculated)
+    }else{
+      i++;
+    }
+  }
+  input=parted;
+  handleDisplay(parted);
+  //note add reset input when its calculated before
 }
-//2,+,2,*,3
-
 
 //Handle when button clicked
 function handleNumkey(btn){
