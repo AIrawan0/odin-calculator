@@ -66,24 +66,28 @@ function evaluate(arr){
 function handleNumkey(btn){
   btn.addEventListener('click',()=>{
     let clicked = btn.textContent;
-    if(btn.id==='clearkey'){input = [];everCalculated=false;}; //Logic clear button
+    if(btn.id==='clearkey'){input = [];everCalculated=false;isDecimal=false;}; //Logic clear button
     if(btn.id==='numkey'){
       if(everCalculated===true){input.pop();everCalculated=false;};
       input.push(btn.textContent); //logic for numebr button
     }
     if(btn.id==='opkey'){
-      if(input.length<=0 && !(btn.textContent==='-') || (input[input.length-1]==='-')){
+      if(input.length<=0 && !(btn.textContent==='-') || (input[input.length-1]==='-') || (isDecimal===true && btn.textContent==='.')){
         return;
       }else if(operator.includes(input[input.length-1])){
         input.pop(); //delete last added operator
         input.push(btn.textContent);
       }else{
         input.push(btn.textContent);
+        if(btn.textContent==='.'){
+          isDecimal=true;
+        }else{
+          isDecimal=false;
+        }
       }
       everCalculated=false;
     }
     handleDisplay(input);
-    console.log(everCalculated)
     // console.log("Pressed "+ btn.textContent)
   });
 }
@@ -91,11 +95,13 @@ function handleNumkey(btn){
 function handleSubmit(){
   // console.log("Input value : "+ input);
   everCalculated = true;
+  isDecimal=false;
   evaluate(input);
 }
 
 let input = [];
 let everCalculated = false;
+let isDecimal = false;
 const operator = ['+','-','*','/'];
 const button = document.querySelectorAll('.key');
 const submit = document.getElementById('submit');
